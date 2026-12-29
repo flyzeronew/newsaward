@@ -1,0 +1,110 @@
+{
+ "menu": [
+  {
+   "href": "#壹",
+   "label": "獎項宗旨"
+  },
+  {
+   "href": "#貳",
+   "label": "參賽條件"
+  },
+  {
+   "href": "#參",
+   "label": "參賽類別"
+  },
+  {
+   "href": "#肆",
+   "label": "報名與繳件規格"
+  },
+  {
+   "href": "#伍",
+   "label": "評審機制"
+  },
+  {
+   "href": "#陸",
+   "label": "獎勵內容"
+  },
+  {
+   "href": "#柒",
+   "label": "活動宣傳"
+  },
+  {
+   "href": "#捌",
+   "label": "檢閱機制"
+  },
+  {
+   "href": "#玖",
+   "label": "注意事項"
+  },
+  {
+   "href": "#拾",
+   "label": "聯絡窗口"
+  }
+ ],
+ "image": "https://static.newsaward.org/ddd/uploads/images/image-1776831616-900X300_OK.jpg",
+ "title": "【2026】第十屆全球華文永續報導獎徵件辦法",
+ "intro": "\n                        <p>為鼓勵優秀新聞人才重視並深入報導永續發展議題【註一】，擴大傳播媒體在此範疇之效應與影響力，特設置「全球華文永續報導獎」，透過「建設性新聞」【註二】的方法，闡述聯合國永續發展目標(SDGs)的精神與案例，使閱聽大眾能深刻反思，進而共同參與。</p>\n                    ",
+ "sections": [
+  {
+   "id": "壹",
+   "num": "壹",
+   "title": "獎項宗旨",
+   "html": "\n                    \n                    <div class=\"activity_content_block\">\n                                                    <p>一、鼓勵以「建設性新聞學」為方法，「SDGs」為主題製作之新聞報導。<br />\n二、獎勵優秀新聞人才；提升新聞人素質與報導品質。</p>\n                                            </div>\n                "
+  },
+  {
+   "id": "貳",
+   "num": "貳",
+   "title": "參賽條件",
+   "html": "\n                    \n                    <div class=\"activity_content_block\">\n                                                    <p>一、<strong>報名資格：</strong>凡以華文發表之原創新聞作品，均可報名。</p>\n\n<p>    ■ <strong>專業組：</strong></p>\n\n<p>       A、全球華文媒體，舉凡電視、廣播事業機構或專業新聞網站、平面媒體（報社、通訊社、雜誌社）之專職新聞從業人員。</p>\n\n<p>       B、自由投稿人。(含社區大學、非營利組織…)。</p>\n\n<p>    ■ <strong>學生組：</strong></p>\n\n<p>       在校學生（包含國中、高中、大學、碩士、博士班學生）。</p>\n\n<p>二、<strong>徵件範圍：</strong>於2025年7月1日至2026年6月30日期間完成之華文作品，<strong>不限是否曾發表過。</strong></p>\n\n<p>    <strong>  參賽作品須符合以下規範：</strong></p>\n\n<ol>\n\t<li>不得抄襲、造假或不當改造內容</li>\n\t<li>若有涉及AI協作，必須揭露使用情形</li>\n\t<li>不得使用未經授權素材</li>\n\t<li>必須符合新聞倫理與事實查核原則</li>\n</ol>\n\n<p><strong>以上若經基金會確認違反者，取消資格並追回獎項 </strong></p>\n\n<p>三、<strong><span>收件日期：2026年6月1日至6月30日止。</span></strong></p>\n                                            </div>\n                "
+  },
+  {
+   "id": "參",
+   "num": "參",
+   "title": "參賽類別",
+   "html": "\n                    \n                    <div class=\"activity_content_block\">\n                                                    <p>專業組與學生組各分為以下四類：</p>\n\n<p><strong>一、平 面 類：</strong>以單一事件或專題之新聞報導為單位；內容以文字輔以圖片或圖表為主，包含報刊、雜誌，與不含動畫及影音之網頁內容等。</p>\n\n<p><strong>二、影 片 類：</strong><br />\n以單一事件或專題之新聞報導為單位 ; 各組依總長度分為長、短版類別。</p>\n\n<p><strong>專業組：短版12分鐘內（含12分鐘整）；長版12分鐘以上~60分鐘以內。<br />\n學生組：短版6分鐘以內（含6分鐘整）；長版6分鐘以上~60分鐘以內。</strong></p>\n\n<p><strong>三、融 媒 體 類：</strong><br />\n以單一事件或專題之新聞報導為單位；將音頻、視頻、影像、文字等不同媒體特點，全面整合之新媒體型態作品，活用社群網路元素，以影音、文字、圖片、互動等多元方式呈現新聞議題；參賽作品包含網站(website)、App (Application Software；應用軟體)、跨媒體內容(Cross-media Content)。</p>\n\n<p><strong>四、音 頻 類（含廣播、Podcast）：</strong><br />\n以單一事件或專題之新聞報導、評論、訪談為單位；內容以作者聲音輔以現場音或音效為主，包含廣播新聞專題、音頻談話節目、網路隨選音頻等。</p>\n\n<p><strong>專業組：單集</strong>／<strong>則，60分鐘以內（含60分鐘整）<br />\n學生組：單集</strong>／<strong>則，30分鐘以內（含30分鐘整）</strong></p>\n\n<p>※注意事項：參賽者於報名時應填寫類別，如參賽者自行選定之類別經主辦單位認定係有誤報之爭議，由評審為最後認定。</p>\n                                            </div>\n                "
+  },
+  {
+   "id": "肆",
+   "num": "肆",
+   "title": "報名與繳件規格",
+   "html": "\n                    \n                    <div class=\"activity_content_block\">\n                                                    <p>一、報名方式：採活動網站（<a href=\"https://newsaward.org/\" target=\"_blank\" rel=\"noopener\">https://newsaward.org/</a>）線上報名</p>\n\n<p>二、報名件數限制：同一類組、同一組參賽<strong>(所有參賽者皆相同)</strong>時，參賽報名作品限三件。</p>\n\n<p>        一組團隊報名人數，平面組/音頻組：以12人為上限；影片組/融媒體組：以20人為上限。</p>\n\n<p>三、作品標題字數限制：標題請縮短至25字以內(含標點符號)。</p>\n\n<p>四、繳件規格：作品原文內容須以華文呈現。</p>\n\n<p>　■ 平 面 類：</p>\n\n<p>    報導型式為紙本或網路報導。紙本型式：將已發行之刊物或未發行之內容以PDF檔交件(檔案大小加起來須小於20MB)；網路報導型式：上傳報導網址。（網路報導內的影音部分不計入評分）。</p>\n\n<p>　■ 影 片 類：</p>\n\n<p>    提供參賽影片之無廣告內容格式，解析度須1280*720以上橫式影片，上傳至影音網站(如YouTube、Dailymotion、Vimeo、bilibili、优酷等)，並附上連結。若為系列作品需為同一主題，請合併為1個檔案，影片總長度不得超過1小時。</p>\n\n<p>　■ 融 媒 體 類：</p>\n\n<p>    提供作品網站連結、APP應用軟體下載點等。<br />\n    網站型式：須為HTML格式，可適用於Chrome、Safari、Edge、FireFox、baidu瀏覽器；APP應用軟體型式：作品須適用 Android 10或 iOS 9以上版本。</p>\n\n<p>　■ 音 頻 類：</p>\n\n<p>    提供作品連結、參賽作品音檔。檔案型式：請以MP3格式直接上傳至報名網頁(檔案50MB以內)。</p>\n\n<p><strong>四、必繳文件</strong></p>\n\n<p><strong>1</strong><strong>、上傳一張作品代表圖檔（JPG)，檔案大小需小於1MB。</strong></p>\n\n<p><strong>2、報名時須繳交<a href=\"https://drive.google.com/file/d/13KHc8g5yGI6Y_vz6Kcv8OCsjfaedFTRm/view?usp=sharing\" target=\"_blank\" rel=\"noopener\"><span>【參賽作品著作權擔保暨授權切結書】</span></a></strong> <strong>(點擊藍字下載)</strong> <strong><span>『所有成員均須親簽』</span>。</strong></p>\n\n<p><strong>3、<span>學生組所有成員均須上傳『學生證』或『在學證明』</span></strong><strong><span>。</span></strong></p>\n\n<p><strong>4</strong><strong>、<span>各組報名時須詳列內容素材之所有『協同製作者』姓名。</span></strong></p>\n\n<p><strong>5、<span>徵件期截止後，參賽作品將不可再修改內容。</span></strong></p>\n                                            </div>\n                "
+  },
+  {
+   "id": "伍",
+   "num": "伍",
+   "title": "評審機制",
+   "html": "\n                    \n                    <div class=\"activity_content_block\">\n                                                    <p>為落實利益迴避原則，本獎項的評審遴選，採取學生組與專業組分開獨立的評審團作業。學生組評審是以資深媒體人或專業人士為主；專業組評審則以沒有在媒體業界任職的專家、學者為主。 </p>\n\n<p><strong>一、初 審：</strong>各類別經評審委員選出入圍作品，入圍名單將於網站上公布。 </p>\n\n<p><strong>二、決 審：</strong>各類別入圍作品，經評選結果若未達標準者，得予以從缺。 </p>\n\n<p><strong>三、評審基準：</strong>得獎作品須具備以下元素</p>\n\n<p> <strong>1</strong><strong>、</strong>著重事實陳述</p>\n\n<p> <strong>2</strong><strong>、</strong>事件完整脈絡</p>\n\n<p> <strong>3</strong><strong>、</strong>點出核心問題</p>\n\n<p><strong> 4</strong><strong>、</strong>報導可能解決方案</p>\n                                            </div>\n                "
+  },
+  {
+   "id": "陸",
+   "num": "陸",
+   "title": "獎勵內容",
+   "html": "\n                    \n                    <div class=\"activity_content_block\">\n                                                    <p><strong>所有入圍者皆可獲頒奬狀乙紙</strong></p>\n\n<p><strong>一、專業組：</strong></p>\n\n<ol>\n\t<li>平 面 類：若干名，首奬12萬元、優等4萬元，獎座各乙座。</li>\n\t<li>影片類（長、短版）：若干名，首奬12萬元、優等5萬元，獎座各乙座。</li>\n\t<li>融媒體類：若干名，首奬12萬元、優等5萬元，獎座各乙座。</li>\n\t<li>音頻類：若干名，首奬12萬元、優等4萬元，獎座各乙座。</li>\n</ol>\n\n<p><strong>二、學生組：</strong></p>\n\n<ol>\n\t<li>平 面 類：若干名，首奬3萬元、優等2萬元，獎座各乙座。</li>\n\t<li>影片類（長、短版）：若干名，首奬3萬元、優等2萬元，獎座各乙座。</li>\n\t<li>融媒體類：若干名，首奬5萬元、優等3萬元，獎座各乙座。</li>\n\t<li>音頻類：若干名，首奬3萬元、優等2萬元，獎座各乙座。</li>\n</ol>\n\n<p><strong>※ 社會價值獎：為鼓勵新聞人才關注聯合國SDGs永續發展的各項目標，本屆特以SDGs第11項「永續城市與社區」</strong><strong>，作為社會價值獎獎勵主題，將在以上各類組中分別選出主題符合此項目標的最優秀作品，特別敘獎，獎金為專業組4萬元，學生組2萬元。</strong></p>\n\n<p><strong><strong>※ 注意事項</strong>：</strong><strong><strong>以上獎金為新台幣，並依中華民國稅法規定，凡獎金達20,000元（含）以上，得獎人須扣除10%稅金。</strong></strong></p>\n\n<p><strong><strong> </strong></strong></p>\n                                            </div>\n                "
+  },
+  {
+   "id": "柒",
+   "num": "柒",
+   "title": "活動宣傳",
+   "html": "\n                    \n                    <div class=\"activity_content_block\">\n                                                    <p>入圍者與得獎者應配合主辦方所舉辦之相關推廣活動。</p>\n                                            </div>\n                "
+  },
+  {
+   "id": "捌",
+   "num": "捌",
+   "title": "檢閱機制",
+   "html": "\n                    \n                    <div class=\"activity_content_block\">\n                                                    <p>社會各界若對入圍者資格、作品內容有侵權等疑義時，應於入圍名單公布後至2026年8月31日前，檢具相關書面資料向主辦單位提出檢舉，逾期則不受理。惟檢舉機制作為本活動之參考，結果仍以主辦單位之決定為準。</p>\n                                            </div>\n                "
+  },
+  {
+   "id": "玖",
+   "num": "玖",
+   "title": "注意事項",
+   "html": "\n                    \n                    <div class=\"activity_content_block\">\n                                                    <p>一、參賽者報名即視為同意遵守本活動之活動辦法及所有徵件規範，倘若參賽者不願遵守，主辦方有權逕行取消其參賽資格，參賽者不得異議。</p>\n\n<p>二、參賽者應擔保擁有參賽作品之著作權；或已取得著作權人之同意及授權，並確實無法律上之爭議，否則主辦單位有權利立即停止其參賽權。參賽所有的文件、資料，皆不得以虛偽不實之內容報名、參賽。</p>\n\n<p>三、獲獎之作品，倘有侵害他人權利、非自行製作、拍攝或違反法令情事，且經查證屬實者，將立即取消得獎資格，並追回其已領得之獎金、獎狀或獎座。如因此造成主辦單位之損害，得獎者應賠償。</p>\n\n<p>四、本獎勵活動自受理報名後，參賽者同意將參賽作品，永久無償授權財團法人TVBS信望愛永續基金會，於本活動宣傳相關範圍內使用。（包含官網刊登、宣傳人氣投票、頒獎典禮、特別節目等系列活動、宣傳廣告、社群網站宣傳、編印專刊、得獎作品展示，以及轉授權予其他協辦單位為本活動宣傳使用。）</p>\n\n<p>五、主辦方得有權隨時修改本活動辦法（包含但不限於投稿、評審作業等），並公告於    本活動網站、社群粉絲專頁內，不再另行通知參賽者。</p>\n\n<p>六、其他可參見<a href=\"/faq\"><span>常見問題</span></a>。</p>\n                                            </div>\n                "
+  },
+  {
+   "id": "拾",
+   "num": "拾",
+   "title": "聯絡窗口",
+   "html": "\n                    \n                    <div class=\"activity_content_block\">\n                                                    <p>若對本活動辦法有任何疑義或其他未竟事宜，請洽TVBS信望愛永續基金會，TEL:02-2162-8417、2162-8073，E-mail: foundation@tvbs.com.tw 或洽活動網站 www.newsaward.org，亦可於FB或IG上搜尋「全球華文永續報導獎」粉絲專頁。</p>\n                                            </div>\n                "
+  }
+ ],
+ "tail": "<div class=\"activity_directions_text\">\n                <p>【註一】聯合國永續發展目標：<img src=\"https://drive.google.com/file/d/19_9p7eTFxXtporoDqWGbyWyH4BMte5xw/view?usp=sharing\" alt=\"\" loading=\"lazy\" /></p>\n\n<p><a href=\"https://drive.google.com/file/d/19_9p7eTFxXtporoDqWGbyWyH4BMte5xw/view?usp=sharing\" target=\"_blank\" rel=\"noopener\"><img src=\"https://static.newsaward.org/ddd/uploads/ActivityNotice_Setting_footer_content/1024.jpg\" alt=\"\" loading=\"lazy\" /></a><br />\n<br />\n </p>\n\n<p>永續發展目標(Sustainable Development Goals, SDGs)是聯合國在2015年所定訂的全球性目標，主要是希望在2030年前，能解決全球所面臨的各種挑戰，如像是貧窮、不平等、氣候變遷等等。SDGs的出現，是為了延續和擴展千禧年發展目標(Millennium Development Goals, MDGs)。SDGs吸取了MDGs的經驗，並在此基礎上涵蓋經濟、社會和環境三大永續發展面向。SDGs總共有17項目標，各項目標下，一共再分為169個細項目標，這些目標構成了全球共同的永續行動框架。</p>\n\n<p>根據行政院國家永續發展委員會所說明，聯合國永續發展目標包括:<br />\n    目標1：消除各地一切形式的貧窮。<br />\n    目標2：消除飢餓，達成糧食安全，改善營養及促進永續農業。<br />\n    目標3：確保健康及促進各年齡層的福祉。<br />\n    目標4：確保有教無類、公平以及高品質的教育，及提倡終身學習。<br />\n    目標5：實現性別平等，並賦予婦女權力。<br />\n    目標6：確保所有人都能享有水及衛生及其永續管理。<br />\n    目標7：確保所有的人都可取得負擔得起、可靠的、永續的，及現代的能源。<br />\n    目標8：促進包容且永續的經濟成長，達到全面且有生產力的就業，讓每一個人都有一份好工作。<br />\n    目標9：建立具有韌性的基礎建設，促進包容且永續的工業，並加速創新。<br />\n    目標10：減少國內及國家間不平等。<br />\n    目標11：促使城市與人類居住具包容、安全、韌性及永續性。<br />\n    目標12：確保永續消費及生產模式。<br />\n    目標13：採取緊急措施以因應氣候變遷及其影響。<br />\n    目標14：保育及永續利用海洋與海洋資源，以確保永續發展。<br />\n    目標15：保護、維護及促進領地生態系統的永續使用，永續的管理森林，對抗沙漠化，終止及逆轉土地劣化，並遏止生物多樣性的喪失。<br />\n    目標16：促進和平且包容的社會，以落實永續發展；提供司法管道給所有人；在所有階層，建立有效的、負責的且包容的制度。<br />\n    目標17：強化永續發展執行方法，以及活化永續發展全球夥伴關係。</p>\n\n<p> </p>\n\n<p>【註二】建設性新聞學 (Constructive Journalism)<br />\n建設性新聞學是歐洲新聞界對於現今新聞報導走向所興起的反思浪潮，丹麥公共電視總監Ulric Haggerup（烏瑞克·哈格洛普）就是建設性新聞學的主要倡議人。除了傳統的新聞報導所強調的特性（影響性、接近性、即時性、首創性、異常性、衝突性、獨特性和人情趣味）外，「建設性新聞學」需要思考哪些新聞對社會而言是重要的？著重新聞的「用處」，是否對社會產生益處？我們學到了什麼？</p>\n\n<p>除了傳統新聞要素著重於新聞的「價值」，常問的問題是: WHAT、WHEN、WHERE、WHO和WHY?除了上述五項傳統問題外，「建設性新聞學」更重視的是WHAT NOW和HOW?</p>\n\n<p>建設性的新聞報導除了對於整體事件脈絡的真實完整陳述外，重要的是必須分析其核心及根源問題，找尋合適的解決方法或報導可能的方案，對未來的重大決策提供啟發式觀點；同時著重正、負面平衡報導，避免過度渲染負面資訊；不可使用單一眼光，需要透過雙眼來看待事件。<br />\n </p>\n            </div>"
+}

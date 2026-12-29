@@ -1,0 +1,182 @@
+---
+// 版面比照原站歷屆資訊：得獎／入圍頁籤、下拉篩選、清單與方格切換
+import PageHead from './PageHead.astro';
+import meta from '../data/content/history.json';
+import works from '../data/content/works.json';
+
+interface Entry { group: string; type: string; prize: number; award: string; title: string; summary: string; image: string; href: string; }
+interface Props { edition: string; }
+const { edition } = Astro.props;
+const files = import.meta.glob<{ default: Entry[] }>('../data/content/history-*.json', { eager: true });
+const entries = files[`../data/content/history-${edition}.json`].default;
+const current = meta.editions.find((e) => e.value === edition)!;
+const detail = new Map(works.map((w) => [`/works/${w.id}`, w]));
+const initial = (w: Entry) => w.prize === 1 && w.group === 'work' && w.type === 'flat';
+// 獎項色塊沿用原站配色
+const tones: Record<string, string> = { 首獎: 'first', 優等: 'excellent', 社會價值: 'social', 人氣: 'popular' };
+const tone = (award: string) => tones[award] ?? 'other';
+---
+<PageHead title="歷屆資訊" en="Previous information" />
+<div class="history">
+  <div class="tabs" role="group" aria-label="名單">
+    <button type="button" data-prize="1" aria-pressed="true">得獎</button>
+    <button type="button" data-prize="0" aria-pressed="false">入圍</button>
+  </div>
+
+  <div class="toolbar">
+    <select id="edition" aria-label="屆次" autocomplete="off">
+      {meta.editions.map((e) => <option value={e.value} selected={e.value === edition}>{e.label}</option>)}
+    </select>
+    <select id="group" aria-label="組別" autocomplete="off">
+      {meta.groups.map((o) => <option value={o.value}>{o.label}</option>)}
+    </select>
+    <select id="type" aria-label="類別" autocomplete="off">
+      {meta.types.map((o) => <option value={o.value}>{o.label}</option>)}
+    </select>
+    <input type="search" placeholder="搜尋關鍵字" aria-label="搜尋關鍵字" />
+  </div>
+
+  <div class="modes" role="group" aria-label="顯示方式">
+    <button type="button" data-mode="list" aria-pressed="false" aria-label="清單">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h4v4H2zM8 4h14v4H8zM2 10h4v4H2zM8 10h14v4H8zM2 16h4v4H2zM8 16h14v4H8z" /></svg>
+    </button>
+    <button type="button" data-mode="grid" aria-pressed="true" aria-label="方格">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h6v6H2zM9 2h6v6H9zM16 2h6v6h-6zM2 9h6v6H2zM9 9h6v6H9zM16 9h6v6h-6zM2 16h6v6H2zM9 16h6v6H9zM16 16h6v6h-6z" /></svg>
+    </button>
+  </div>
+
+  <p class="status" role="status" aria-label={current.label}></p>
+
+  <ul class="works">
+    {entries.map((w) => (
+      <li data-item data-prize={w.prize} data-group={w.group} data-type={w.type} hidden={!initial(w)}>
+        <figure>{w.image && <img src={w.image} alt="" loading="lazy" />}</figure>
+        <div class="body">
+          {w.award && <span class={`award ${tone(w.award)}`}>{w.award}</span>}
+          <h2><a href={w.href || undefined}>{w.title}</a></h2>
+          <p>{w.summary}…</p>
+          <span class="more" aria-hidden="true">MORE &gt;</span>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <div class="listview" hidden>
+    <h2 class="listname"></h2>
+    <table>
+      <thead><tr><th>獎項</th><th>作品名稱</th><th>所屬機構</th><th>作者</th></tr></thead>
+      <tbody>
+        {entries.map((w) => (
+          <tr data-item data-prize={w.prize} data-group={w.group} data-type={w.type} hidden={!initial(w)}>
+            <td data-th="獎項">{w.award || '入圍'}</td>
+            <td data-th="作品名稱"><a href={w.href || undefined}>{w.title}</a></td>
+            <td data-th="所屬機構">{detail.get(w.href)?.org}</td>
+            <td data-th="作者">{detail.get(w.href)?.leader}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+  .history { width: min(100% - var(--pad) * 2, 1200px); margin-inline: auto; padding-block: 2.5rem var(--section); }
+  .tabs { display: flex; justify-content: center; margin-bottom: 2.5rem; }
+  .tabs button { padding: .25rem 2.5rem; font-family: var(--serif); font-weight: 900; font-size: 1.15rem; color: var(--muted); }
+  .tabs button + button { border-left: 1px solid rgb(36 88 92 / .25); }
+  .tabs button[aria-pressed='true'] { color: var(--ocean); }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: .75rem; }
+  select, input { min-height: 44px; padding: .4rem .9rem; font: inherit; color: var(--text); background: #fff; border: 1px solid rgb(36 88 92 / .2); border-radius: 6px; max-width: 100%; }
+  input { margin-left: auto; width: min(100%, 320px); }
+
+  .modes { display: flex; justify-content: flex-end; gap: .25rem; margin-top: 1.75rem; }
+  .modes button { display: grid; place-items: center; width: 40px; height: 40px; opacity: .35; }
+  .modes button[aria-pressed='true'] { opacity: 1; }
+  .modes svg { width: 24px; height: 24px; fill: var(--ink); }
+  .status { min-height: 1.8em; margin-bottom: 1rem; font-size: .9rem; color: var(--muted); }
+
+  .works { display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .works[hidden], [data-item][hidden], .listview[hidden] { display: none; }
+  li { position: relative; display: flex; flex-direction: column; background: #fff; box-shadow: 0 6px 24px rgb(36 88 92 / .08); }
+  figure { aspect-ratio: 3 / 2; overflow: hidden; background: var(--sky); }
+  img { width: 100%; height: 100%; object-fit: cover; }
+  .body { display: flex; flex: 1; flex-direction: column; padding: 0 1.25rem 1.25rem; }
+  .award { align-self: flex-start; margin-left: -1.25rem; padding: .25rem 1.1rem; color: #fff; font-weight: 700; font-size: .9rem; }
+  .first { background: #ff382c; }
+  .excellent { background: #ff9900; }
+  .social { background: #74bb00; }
+  .popular { background: #2653cc; }
+  .other { background: var(--ocean); }
+  li h2 { margin-top: 1.25rem; font-size: 1.1rem; color: var(--ink); min-height: 2.8em; }
+  li a::after { content: ''; position: absolute; inset: 0; }
+  p:not(.status) { margin-top: 1rem; font-size: .9rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .more { margin-top: auto; padding-top: 1.25rem; align-self: flex-end; font-size: .85rem; color: var(--muted); }
+
+  .listname { margin-bottom: 1rem; font-size: 1.2rem; color: var(--ink); }
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  thead tr { background: linear-gradient(90deg, #2f8f86, #227f9e 55%, #2b5f8f); color: #fff; text-align: left; }
+  th, td { padding: .7rem .9rem; vertical-align: top; }
+  tbody tr { border-bottom: 1px solid var(--sky); }
+  tbody tr:hover { background: var(--mint); }
+  td a:hover { color: var(--coral); text-decoration: underline; }
+
+  /* 只保留最外框圓角 */
+  .works li, .listview table { border-radius: var(--r); overflow: hidden; }
+  .works figure, .works .award, .toolbar select, .toolbar input { border-radius: 0; }
+  /* 本頁動態只有圖片放大縮小（放大規則在 global.css 的 .works） */
+  .history :where(a, button, select, input, tr, figure) { transition: none; }
+  .works li:hover figure { translate: none; box-shadow: none; }
+
+  @media (max-width: 700px) {
+    input { margin-left: 0; width: 100%; }
+    #edition { width: 100%; }
+    thead { display: none; }
+    table, tbody, tr, td { display: block; }
+    tbody tr { padding-block: .75rem; }
+    td { display: grid; grid-template-columns: 5.5em 1fr; padding-block: .15rem; }
+    td::before { content: attr(data-th); color: var(--muted); font-size: .85rem; }
+  }
+</style>
+
+<script>
+  const edition = document.querySelector<HTMLSelectElement>('#edition')!;
+  const group = document.querySelector<HTMLSelectElement>('#group')!;
+  const type = document.querySelector<HTMLSelectElement>('#type')!;
+  const input = document.querySelector<HTMLInputElement>('input[type=search]')!;
+  const tabs = document.querySelectorAll<HTMLButtonElement>('button[data-prize]');
+  const modes = document.querySelectorAll<HTMLButtonElement>('button[data-mode]');
+  const items = document.querySelectorAll<HTMLElement>('[data-item]');
+  const grid = document.querySelector<HTMLElement>('.works')!;
+  const list = document.querySelector<HTMLElement>('.listview')!;
+  const status = document.querySelector('.status')!;
+
+  const apply = () => {
+    const prize = [...tabs].find((t) => t.getAttribute('aria-pressed') === 'true')!.dataset.prize;
+    const keyword = input.value.trim().toLowerCase();
+    let count = 0;
+    items.forEach((el) => {
+      const show = el.dataset.prize === prize && el.dataset.group === group.value && el.dataset.type === type.value
+        && (!keyword || el.textContent!.toLowerCase().includes(keyword));
+      el.hidden = !show;
+      if (show && el.tagName === 'LI') count++;
+    });
+    document.querySelector('.listname')!.textContent = type.selectedOptions[0].text;
+    status.textContent = count ? `共 ${count} 件` : '沒有符合的作品';
+  };
+
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === t)));
+    apply();
+  }));
+  modes.forEach((m) => m.addEventListener('click', () => {
+    modes.forEach((x) => x.setAttribute('aria-pressed', String(x === m)));
+    grid.hidden = m.dataset.mode !== 'grid';
+    list.hidden = m.dataset.mode !== 'list';
+  }));
+  edition.addEventListener('change', () => location.assign(`/history/${edition.value}`));
+  group.addEventListener('change', apply);
+  type.addEventListener('change', apply);
+  input.addEventListener('input', apply);
+  apply();
+</script>

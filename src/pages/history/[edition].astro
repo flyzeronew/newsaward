@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import HistoryView from '../../components/HistoryView.astro';
+import meta from '../../data/content/history.json';
+
+export function getStaticPaths() {
+  return meta.editions.map((e) => ({ params: { edition: e.value }, props: { label: e.label } }));
+}
+const { label } = Astro.props;
+---
+<Base title={label}>
+  <HistoryView edition={Astro.params.edition!} />
+</Base>

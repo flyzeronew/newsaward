@@ -1,0 +1,83 @@
+---
+import { countdown, hero } from '../data/site';
+// 平面、影片、融媒體、音頻
+const icons = [
+  'M5 3h10l4 4v14H5z M15 3v4h4 M8 11h8 M8 14h8 M8 17h5',
+  'M3 6h13v12H3z M16 10l5-3v10l-5-3',
+  'M12 3a9 9 0 100 18 9 9 0 000-18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18',
+  'M12 3a3 3 0 00-3 3v5a3 3 0 006 0V6a3 3 0 00-3-3z M6 11a6 6 0 0012 0 M12 17v4',
+];
+const units = [['d', '天'], ['h', '時'], ['m', '分'], ['s', '秒']];
+---
+<div class="countdown" data-deadline={countdown.deadline} data-active={countdown.activeLabel} data-idle={countdown.idleLabel}>
+  <div class="ticket">
+    <p class="label">{countdown.idleLabel}</p>
+    <ul role="timer">
+      {units.map(([key, name]) => <li><b data-unit={key}>00</b><span>{name}</span></li>)}
+    </ul>
+  </div>
+</div>
+
+<div class="tracks">
+  <p class="groups">{hero.tracks.slice(0, 2).map((t) => <span>{t}</span>)}</p>
+  <ul>
+    {hero.tracks.slice(2).map((t, i) => (
+      <li class="reveal">
+        <span class="orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[i]} /></svg></span>
+        {t}
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+.countdown { position: relative; z-index: 3; display: flex; justify-content: center; padding-inline: var(--pad); margin-top: -1px; }
+  .ticket { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .75rem 2rem; padding: .9rem 1.25rem .9rem 2.25rem; background: #fff; border-radius: 99px; box-shadow: var(--shadow); }
+  .label { font-family: var(--serif); font-weight: 900; font-size: 1.2rem; letter-spacing: .15em; color: var(--ink); }
+  ul { display: flex; gap: .6rem; }
+  .ticket li { display: grid; place-content: center; justify-items: center; width: 76px; height: 76px; border-radius: 50%; border: 1px solid var(--sky); outline: 2px solid var(--orange); outline-offset: -6px; }
+  b { font-family: var(--latin); font-style: italic; font-weight: 500; font-size: 2rem; line-height: 1; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+  .ticket span { font-size: .7rem; line-height: 1; color: var(--muted); }
+
+  .tracks { display: grid; justify-items: center; gap: 2rem; padding: var(--section) var(--pad) 0; }
+  .groups { display: flex; gap: 1rem; }
+  .groups span { padding: .4rem 2rem; border-radius: 99px; background: var(--mint); color: var(--ink); font-family: var(--serif); font-weight: 900; letter-spacing: .2em; }
+  .tracks ul { flex-wrap: wrap; justify-content: center; gap: clamp(1rem, 4vw, 4rem); }
+  .tracks li { display: grid; justify-items: center; gap: .75rem; font-family: var(--serif); font-weight: 600; letter-spacing: .2em; color: var(--ink); }
+  .orb { display: grid; place-items: center; width: clamp(96px, 12vw, 150px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--sky)); box-shadow: 0 0 0 8px #fff, 0 0 0 9px #cfe6ea, var(--shadow); transition: translate .3s; }
+  .tracks li:hover .orb { translate: 0 -8px; }
+  .tracks li:nth-child(2) .orb { background: radial-gradient(circle at 35% 30%, #fff, #fdecd9); }
+  .tracks li:nth-child(3) .orb { background: radial-gradient(circle at 35% 30%, #fff, #e0f2e7); }
+  .tracks li:nth-child(4) .orb { background: radial-gradient(circle at 35% 30%, #fff, #fdf3d3); }
+  svg { width: 44%; fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  @media (max-width: 560px) {
+    .countdown { padding-inline: 1rem; }
+    .ticket { width: 100%; padding: 1.25rem .5rem; border-radius: 32px; }
+    .label { width: 100%; text-align: center; }
+    .ticket li { width: 68px; height: 68px; }
+    .tracks ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.countdown')!;
+  const end = Date.parse(root.dataset.deadline ?? '');
+
+  if (!Number.isNaN(end)) {
+    const label = root.querySelector('.label')!;
+    const set = (key: string, value: number) => {
+      root.querySelector(`[data-unit="${key}"]`)!.textContent = String(value).padStart(2, '0');
+    };
+    const tick = () => {
+      const left = Math.max(0, Math.floor((end - Date.now()) / 1000));
+      label.textContent = (left ? root.dataset.active : root.dataset.idle) ?? '';
+      set('d', Math.floor(left / 86400));
+      set('h', Math.floor(left / 3600) % 24);
+      set('m', Math.floor(left / 60) % 60);
+      set('s', left % 60);
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+</script>

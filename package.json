@@ -1,0 +1,19 @@
+{
+  "name": "newsaward",
+  "type": "module",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "sync": "node scripts/sync.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.4"
+  },
+  "devDependencies": {
+    "cheerio": "^1.2.0",
+    "sanitize-html": "^2.19.0"
+  }
+}

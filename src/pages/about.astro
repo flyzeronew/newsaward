@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import data from '../data/content/about.json';
+---
+<Base title="關於我們">
+  <PageHead title="關於我們" en="About us" />
+  <div class="section">
+    <p class="lead">{data.lead}</p>
+    <div class="prose info" set:html={data.info} />
+    {data.blocks.map((b) => (
+      <section class="block reveal">
+        {b.image && <img src={b.image} alt="" loading="lazy" />}
+        <div>
+          <h2>{b.title}</h2>
+          <div class="prose" set:html={b.html} />
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .lead { font-family: var(--serif); font-weight: 600; font-size: clamp(1.35rem, 2.8vw, 2.25rem); line-height: 1.8; color: var(--ink); max-width: 1000px; }
+  .info { max-width: 860px; margin-top: 2rem; padding-left: 1.5rem; border-left: 4px solid var(--sun); }
+  .block { display: grid; gap: 2rem; margin-top: var(--section); align-items: start; }
+  .block img { width: 100%; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); color: var(--ocean); margin-bottom: 1.5rem; }
+  @media (min-width: 900px) {
+    .block { grid-template-columns: 2fr 3fr; gap: 4rem; }
+    .block:nth-of-type(even) img { order: 2; }
+    .block:nth-of-type(even) { grid-template-columns: 3fr 2fr; }
+  }
+</style>

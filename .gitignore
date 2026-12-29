@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.astro/
+.backup-v1/
+.backup-v2/
+.backup-v3/

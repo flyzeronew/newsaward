@@ -1,0 +1,30 @@
+<script>
+  // 進場過渡：元素進入畫面時淡入上滑，同一批依序出現
+  const selector = [
+    '.pagehead > *', '.intro > *', '.stage', '.countdown', '.tracks > *:not(ul)', '.tracks li',
+    '.news .head', '.lead', '.side li', '.index li', '.core', '.rules article',
+    '.list li', '.works li', '.grid li', '.photos li', '.listview', '.tabs', '.toolbar',
+    '.toc', '.content > section', '.content > .cover', '.narrow > section', '.info', '.lead + .info', '.block',
+    '.layout > .main', '.layout > aside', 'article h1', '.footer .grid > *',
+  ].join(',');
+
+  // 歷屆資訊只保留圖片縮放，不做進場過渡
+  const targets = location.pathname.startsWith('/history') ? [] : [...document.querySelectorAll<HTMLElement>(selector)];
+  if ('IntersectionObserver' in window && 'animate' in Element.prototype) {
+    targets.forEach((el) => (el.style.opacity = '0'));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.filter((e) => e.isIntersecting).forEach((entry, i) => {
+        const el = entry.target as HTMLElement;
+        observer.unobserve(el);
+        el.style.opacity = '';
+        el.animate(
+          [{ opacity: 0, translate: '0 40px' }, { opacity: 1, translate: '0 0' }],
+          { duration: 700, delay: Math.min(i, 8) * 90, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' },
+        );
+      });
+    }, { rootMargin: '0px 0px -5% 0px' });
+
+    targets.forEach((el) => observer.observe(el));
+  }
+</script>

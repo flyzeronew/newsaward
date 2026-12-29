@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import libs from '../../data/content/media.json';
+---
+<Base title="媒體庫">
+  <PageHead title="媒體庫" en="Media library" />
+  <ul class="section grid">
+    {libs.map((l) => (
+      <li>
+        <a href={`/media/${l.id}`}>
+          <figure>{l.albums[0]?.cover && <img src={l.albums[0].cover} alt="" loading="lazy" />}</figure>
+          <h2>{l.title}</h2>
+          <p>{l.albums.reduce((n, a) => n + a.photos.length, 0)} 張照片・{l.videos.length} 支影片</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 3rem 2rem; }
+  figure { aspect-ratio: 3 / 2; overflow: hidden; border-radius: 28px; background: var(--ocean); }
+  img { width: 100%; height: 100%; object-fit: cover; transition: scale .6s; }
+  a:hover img { scale: 1.06; }
+  h2 { font-size: 1.35rem; color: var(--ink); margin-top: 1rem; }
+  p { color: var(--muted); font-size: .9rem; }
+</style>

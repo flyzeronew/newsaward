@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import HistoryView from '../../components/HistoryView.astro';
+import meta from '../../data/content/history.json';
+---
+<Base title="歷屆資訊">
+  <HistoryView edition={meta.editions[0].value} />
+</Base>

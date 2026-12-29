@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import groups from '../data/content/faq.json';
+---
+<Base title="常見問題">
+  <PageHead title="常見問題" en="FAQ" />
+  <div class="section narrow">
+    {groups.map((g) => (
+      <section>
+        <h2>{g.title}</h2>
+        {g.items.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <div class="prose" set:html={item.a} />
+          </details>
+        ))}
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  section + section { margin-top: 3.5rem; }
+  h2 { color: var(--ink); font-size: 1.6rem; padding-bottom: .5rem; border-bottom: 2px solid var(--ink); }
+  details { border-bottom: 1px solid rgb(13 59 63 / .2); }
+  summary { display: flex; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; cursor: pointer; list-style: none; font-weight: 700; color: var(--ink); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-size: 1.75rem; line-height: 1; color: var(--coral); transition: rotate .25s; }
+  details[open] summary::after { rotate: 45deg; }
+  .prose { padding: 0 0 1.5rem 1.25rem; }
+</style>

@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import news from '../../data/content/news.json';
+
+export function getStaticPaths() {
+  return news.map((n, i) => ({ params: { id: n.id }, props: { item: n, newer: news[i - 1], older: news[i + 1] } }));
+}
+const { item, newer, older } = Astro.props;
+---
+<Base title={item.title}>
+  <article class="section">
+    <div class="narrow">
+      <a class="back" href="/news">← 返回最新消息</a>
+      <time datetime={item.date}>{item.date}</time>
+      <h1>{item.title}</h1>
+      {item.cover && <img class="cover" src={item.cover} alt="" />}
+      <div class="prose" set:html={item.html} />
+      <nav aria-label="其他消息">
+        {newer ? <a href={`/news/${newer.id}`}><small>較新</small>{newer.title}</a> : <span></span>}
+        {older && <a class="older" href={`/news/${older.id}`}><small>較舊</small>{older.title}</a>}
+      </nav>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .back { display: inline-block; margin-bottom: 2rem; font-weight: 700; color: var(--ocean); }
+  time { display: block; font-family: var(--latin); font-style: italic; font-size: 1.3rem; color: var(--coral); }
+  h1 { font-size: clamp(1.6rem, 3.5vw, 2.75rem); color: var(--ink); margin-block: .5rem 2rem; }
+  .cover { width: 100%; margin-bottom: 2.5rem; }
+  nav { display: grid; gap: 1.5rem; margin-top: 4rem; padding-top: 2rem; border-top: 2px solid var(--ink); }
+  nav a { font-weight: 700; color: var(--ink); }
+  small { display: block; color: var(--coral); }
+  @media (min-width: 700px) { nav { grid-template-columns: 1fr 1fr; } .older { text-align: right; } }
+</style>

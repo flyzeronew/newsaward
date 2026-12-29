@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import data from '../data/content/activity.json';
+---
+<Base title="活動辦法">
+  <PageHead title="活動辦法" en="Activity" />
+  <div class="section layout">
+    <nav class="toc" aria-label="章節">
+      <ul>{data.sections.map((s) => <li><a href={`#${s.id}`}><b>{s.num}</b>{s.title}</a></li>)}</ul>
+    </nav>
+    <div class="content">
+      {data.image && <img class="cover" src={data.image} alt={data.title} />}
+      <h2>{data.title}</h2>
+      <div class="prose" set:html={data.intro} />
+      {data.sections.map((s) => (
+        <section id={s.id}>
+          <h3><b>{s.num}</b>{s.title}</h3>
+          <div class="prose" set:html={s.html} />
+        </section>
+      ))}
+      <div class="prose" set:html={data.tail} />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .layout { display: grid; gap: 2.5rem; }
+  .content { max-width: 860px; min-width: 0; }
+  .cover { width: 100%; margin-bottom: 2.5rem; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); color: var(--ink); margin-bottom: 1.5rem; }
+  section { margin-top: 4rem; }
+  h3 { display: flex; align-items: center; gap: 1rem; font-size: 1.6rem; color: var(--ink); padding-bottom: .75rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--ink); }
+  h3 b { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 50%; background: var(--coral); color: var(--white); }
+  .toc ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+  .toc a { display: flex; gap: .6rem; padding: .35rem 0; }
+  .toc a:hover { color: var(--coral); }
+  .toc b { font-family: var(--serif); color: var(--coral); }
+  @media (min-width: 900px) {
+    .layout { grid-template-columns: 200px minmax(0, 1fr); gap: 4rem; }
+    .toc { position: sticky; top: 2rem; align-self: start; }
+    .toc ul { display: block; border-left: 2px solid var(--ink); padding-left: 1rem; }
+  }
+</style>

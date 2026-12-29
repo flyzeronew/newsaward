@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import news from '../../data/content/news.json';
+const years = [...new Set(news.map((n) => n.date.slice(0, 4)))];
+---
+<Base title="最新消息">
+  <PageHead title="最新消息" en="The news" />
+  <div class="section">
+    <div class="chips" role="group" aria-label="依年份篩選">
+      <button type="button" data-year="" aria-pressed="true">全部</button>
+      {years.map((y) => <button type="button" data-year={y} aria-pressed="false">{y}</button>)}
+    </div>
+    <ul class="list">
+      {news.map((n) => (
+        <li data-year={n.date.slice(0, 4)}>
+          <a href={`/news/${n.id}`}>
+            <figure>{n.image && <img src={n.image} alt="" loading="lazy" />}</figure>
+            <time datetime={n.date}>{n.date}</time>
+            <h2>{n.title}</h2>
+            <p>{n.excerpt}…</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 3.5rem 2rem; margin-top: 2.5rem; }
+  li[hidden] { display: none; }
+  figure { aspect-ratio: 3 / 2; overflow: hidden; background: var(--ocean); margin-bottom: 1rem; }
+  img { width: 100%; height: 100%; object-fit: cover; transition: scale .6s; }
+  a:hover img { scale: 1.06; }
+  time { font-family: var(--latin); font-style: italic; color: var(--coral); font-size: 1.1rem; }
+  h2 { font-size: 1.2rem; color: var(--ink); margin-block: .25rem .5rem; }
+  p { font-size: .9rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('button[data-year]');
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('li[data-year]').forEach((li) => {
+      li.hidden = !!b.dataset.year && li.dataset.year !== b.dataset.year;
+    });
+  }));
+</script>

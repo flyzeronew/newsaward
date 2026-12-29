@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import works from '../../data/content/works.json';
+import meta from '../../data/content/history.json';
+
+export function getStaticPaths() {
+  // 找出作品所屬屆次，供「返回」連結使用
+  const files = import.meta.glob<{ default: { href: string }[] }>('../../data/content/history-*.json', { eager: true });
+  const editionOf = new Map<string, string>();
+  for (const [path, mod] of Object.entries(files)) {
+    const edition = path.match(/history-(\d+)\.json$/)![1];
+    for (const e of mod.default) editionOf.set(e.href, edition);
+  }
+  return works.map((w) => ({ params: { id: w.id }, props: { work: w, edition: editionOf.get(`/works/${w.id}`) } }));
+}
+const { work, edition } = Astro.props;
+const editionLabel = meta.editions.find((e) => e.value === edition)?.label;
+const youtube = (url: string) => url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([\w-]{11})/)?.[1];
+const video = work.links.map((l) => youtube(l.href)).find(Boolean);
+const facts = [['參賽項目', work.category], ['所屬機構', work.org], ['參賽代表人', work.leader], ['參賽成員', work.members]].filter(([, v]) => v);
+---
+<Base title={work.title}>
+  <article class="section">
+    <a class="back" href={edition ? `/history/${edition}` : '/history'}>← 返回{editionLabel ?? '歷屆資訊'}</a>
+    <p class="category">{work.category}</p>
+    <h1>{work.title}</h1>
+
+    <div class="layout">
+      <div class="main">
+        {video ? (
+          <iframe src={`https://www.youtube-nocookie.com/embed/${video}`} title={work.title} allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        ) : (
+          work.image && <img src={work.image} alt={work.title} />
+        )}
+        {work.audio.map((src) => <audio controls preload="none" src={src}></audio>)}
+        {work.summary && <><h2>作品簡介</h2><p class="summary">{work.summary}</p></>}
+      </div>
+
+      <aside>
+        <dl>
+          {facts.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}
+        </dl>
+        {work.links.map((l) => <a class="file" href={l.href} target="_blank" rel="noopener">{l.label} ↗</a>)}
+      </aside>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .back { display: inline-block; margin-bottom: 2rem; font-weight: 700; color: var(--ocean); }
+  .category { color: var(--coral); font-weight: 700; letter-spacing: .15em; }
+  h1 { max-width: 24em; margin-bottom: 2.5rem; font-size: clamp(1.6rem, 3.5vw, 2.75rem); color: var(--ink); }
+  .layout { display: grid; gap: 3rem; align-items: start; }
+  .main { min-width: 0; }
+  img, iframe { width: 100%; border: 0; }
+  iframe { aspect-ratio: 16 / 9; }
+  audio { width: 100%; margin-top: 1.5rem; }
+  h2 { margin-block: 2.5rem 1rem; color: var(--ink); }
+  .summary { white-space: pre-line; line-height: 2.2; overflow-wrap: anywhere; }
+  aside { padding: 2rem; background: var(--white); border-top: 6px solid var(--leaf); }
+  dt { font-size: .8rem; letter-spacing: .2em; color: var(--muted); }
+  dd { margin-bottom: 1.25rem; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
+  .file { display: block; margin-top: .75rem; padding: .7rem 1.5rem; text-align: center; background: var(--ink); color: var(--white); font-weight: 700; }
+  .file:hover { background: var(--coral); }
+  @media (min-width: 900px) { .layout { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+</style>

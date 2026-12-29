@@ -1,0 +1,43 @@
+---
+import { instructions } from '../data/site';
+// 聯合國 17 項永續發展目標代表色
+const sdg = ['#E5243B','#DDA63A','#4C9F38','#C5192D','#FF3A21','#26BDE2','#FCC30B','#A21942','#FD6925','#DD1367','#FD9D24','#BF8B2E','#3F7E44','#0A97D9','#56C02B','#00689D','#19486A'];
+const stops = sdg.map((c, i) => `${c} ${(i * 360) / 17}deg ${((i + 1) * 360) / 17 - 2}deg, #fff 0 ${((i + 1) * 360) / 17}deg`).join(',');
+// 將【註x】標成上標
+const parts = instructions.body.split(/(【註.】)/);
+---
+<section class="rules" aria-labelledby="rules-title">
+  <div class="body">
+    <div class="ring" style={`--wheel: conic-gradient(${stops})`}>
+      <div class="core">
+        <p lang="en" aria-hidden="true">Instructions</p>
+        <h2 id="rules-title">活動辦法</h2>
+        <span aria-hidden="true">17 SDGs</span>
+      </div>
+    </div>
+    <article class="reveal">
+      <h3>{instructions.heading}</h3>
+      <p>{parts.map((t) => (t.startsWith('【') ? <sup>{t}</sup> : t))}</p>
+      <a class="btn" href={instructions.href}>查看更多 <i aria-hidden="true">→</i></a>
+    </article>
+  </div>
+</section>
+
+<style>
+.rules { background: linear-gradient(160deg, var(--sky), var(--mint)); border-radius: 50% 50% 0 0 / 80px 80px 0 0; }
+  .body { display: grid; justify-items: center; gap: 3.5rem; padding: var(--section) var(--pad); max-width: 1500px; margin-inline: auto; }
+  .ring { position: relative; display: grid; place-items: center; width: min(100%, 440px); aspect-ratio: 1; border-radius: 50%; }
+  .ring::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--wheel); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 22px), #000 calc(100% - 21px)); mask: radial-gradient(farthest-side, transparent calc(100% - 22px), #000 calc(100% - 21px)); }
+  @supports (animation-timeline: view()) { .ring::before { animation: turn linear both; animation-timeline: var(--scroll); } }
+  @keyframes turn { to { rotate: 120deg; } }
+  .core { display: grid; place-content: center; justify-items: center; width: 80%; aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: var(--shadow); }
+  .core p { font-family: var(--latin); font-style: italic; font-size: 1.5rem; color: var(--coral); }
+  h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; letter-spacing: .15em; color: var(--ink); padding-left: .15em; }
+  .core span { font-size: .75rem; letter-spacing: .35em; color: var(--muted); }
+  article { max-width: 720px; }
+  h3 { font-size: clamp(1.35rem, 2.6vw, 2.15rem); font-weight: 900; color: var(--ink); margin-bottom: 1.5rem; }
+  article p { font-size: 1.08rem; line-height: 2.3; margin-bottom: 2.5rem; }
+  sup { color: var(--coral); font-size: .65em; }
+  .btn { color: var(--ink); }
+  @media (min-width: 960px) { .body { grid-template-columns: minmax(0, 440px) minmax(0, 720px); justify-content: center; align-items: center; gap: clamp(3rem, 7vw, 8rem); } }
+</style>

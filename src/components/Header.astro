@@ -1,0 +1,78 @@
+---
+import { site, nav } from '../data/site';
+const path = Astro.url.pathname;
+---
+<header class="header">
+  <a class="logo" href="/">
+    <img class="wide" src={site.logo} alt={site.title} width="174" height="43" />
+    <img class="stacked" src={site.logoStacked} alt={site.title} width="74" height="61" />
+  </a>
+
+  <button class="toggle" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="sr-only">選單</span><i></i><i></i>
+  </button>
+
+  <div id="menu" class="menu">
+    <nav aria-label="主選單">
+      <ol>
+        {nav.map((item, i) => (
+          <li><a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}><small>{String(i + 1).padStart(2, '0')}</small>{item.label}</a></li>
+        ))}
+      </ol>
+    </nav>
+    <div class="account">
+      <a href={site.login}>登入</a><span aria-hidden="true">／</span><a href={site.register}>註冊</a>
+      <a class="fb" href={site.facebook} target="_blank" rel="noopener">Facebook ↗</a>
+    </div>
+  </div>
+</header>
+
+<style>
+.header { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: var(--header-h); padding-inline: var(--pad); background: rgb(255 255 255 / .94); backdrop-filter: blur(10px); box-shadow: 0 4px 24px rgb(36 88 92 / .08); }
+  .header::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--leaf), #4fb7c9 45%, var(--sun) 75%, var(--orange)); }
+  .logo { flex: none; }
+  /* 原 Logo 為白色，轉成深青色以便放在白底 */
+  .wide { width: 168px; height: auto; filter: brightness(0) saturate(100%) invert(30%) sepia(19%) saturate(1228%) hue-rotate(135deg) brightness(92%); }
+  .stacked { display: none; }
+  .toggle { width: 44px; height: 44px; color: var(--ink); }
+  .toggle i { display: block; width: 30px; height: 2px; margin: 8px 0 8px auto; background: currentColor; transition: transform .3s, width .3s; }
+  .toggle i:last-child { width: 18px; }
+  .toggle[aria-expanded='true'] i { width: 30px; transform: translateY(5px) rotate(45deg); }
+  .toggle[aria-expanded='true'] i:last-child { transform: translateY(-5px) rotate(-45deg); }
+
+  .menu { position: absolute; inset: 100% 0 auto; height: calc(100dvh - var(--header-h)); overflow-y: auto; display: none; flex-direction: column; gap: 2rem; padding: 1rem var(--pad) 3rem; background: var(--white); color: var(--ink); }
+  .menu.is-open { display: flex; }
+  li a { display: flex; align-items: baseline; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--sky); font-family: var(--serif); font-size: 1.35rem; font-weight: 600; letter-spacing: .12em; }
+  li a[aria-current] { color: var(--coral); }
+  small { font-family: var(--latin); font-style: italic; font-size: 1rem; color: var(--coral); }
+  .account { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: .9rem; }
+  .account a:hover { color: var(--coral); }
+  .fb { padding: .2rem 1rem; border: 1px solid var(--ink); margin-left: .75rem; }
+
+  @media (min-width: 1100px) {
+    .toggle { display: none; }
+    .menu { position: static; display: flex; flex: 1; flex-direction: row; align-items: center; justify-content: space-between; height: auto; overflow: visible; padding: 0; background: none; }
+    nav { flex: 1; }
+    ol { display: flex; justify-content: center; gap: clamp(0rem, 1.2vw, 1.5rem); }
+    li a { position: relative; border: 0; padding: .5rem .75rem; font-size: 1.05rem; white-space: nowrap; }
+    li a::after { content: ''; position: absolute; left: 50%; bottom: -.15rem; width: 24px; height: 2px; background: var(--orange); translate: -50% 0; scale: 0; transition: scale .25s; }
+    li a:hover::after, li a[aria-current]::after { scale: 1; }
+    small { display: none; }
+    .account { flex-wrap: nowrap; white-space: nowrap; }
+  }
+  @media (min-width: 1100px) and (max-width: 1279px) { .fb { display: none; } .wide { width: 140px; } }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.toggle')!;
+  const menu = document.getElementById('menu')!;
+  const setOpen = (open: boolean) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.classList.toggle('is-open', open);
+  };
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('is-open')) { setOpen(false); toggle.focus(); }
+  });
+  matchMedia('(min-width: 1100px)').addEventListener('change', () => setOpen(false));
+</script>

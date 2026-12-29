@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import data from '../data/content/privacy.json';
+---
+<Base title="隱私權政策">
+  <PageHead title="隱私權政策" en="Privacy" />
+  <div class="section"><div class="prose narrow" set:html={data.html} /></div>
+</Base>

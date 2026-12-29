@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import libs from '../../data/content/media.json';
+
+export function getStaticPaths() {
+  return libs.map((l) => ({ params: { id: l.id }, props: { lib: l } }));
+}
+const { lib } = Astro.props;
+---
+<Base title={lib.title}>
+  <PageHead title="媒體庫" en="Media library" />
+  <div class="section">
+    <a class="back" href="/media">← 返回相簿列表</a>
+    {lib.videos.length > 0 && (
+      <ul class="videos">
+        {lib.videos.map((v) => <li><a href={v.href} target="_blank" rel="noopener">▶ {v.title}</a></li>)}
+      </ul>
+    )}
+    {lib.albums.map((a) => (
+      <section>
+        <h2>{a.title} <small>共 {a.photos.length} 張</small></h2>
+        <ul class="photos">
+          {a.photos.map((src, i) => (
+            <li><a href={src} data-photo><img src={src} alt={`${a.title} 照片 ${i + 1}`} loading="lazy" /></a></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <dialog aria-label="照片檢視">
+    <img alt="" />
+    <button type="button" data-step="-1" aria-label="上一張">←</button>
+    <button type="button" data-step="1" aria-label="下一張">→</button>
+    <button type="button" class="close" aria-label="關閉">✕</button>
+  </dialog>
+</Base>
+
+<style>
+  .back { font-weight: 700; color: var(--ocean); }
+  .videos { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+  .videos a { display: block; padding: .8rem 1.75rem; background: var(--coral); color: var(--white); font-weight: 700; }
+  h2 { margin-block: 2.5rem 1.5rem; color: var(--ink); }
+  small { font-size: .9rem; color: var(--muted); }
+  .photos { columns: 4 220px; column-gap: .75rem; }
+  .photos li { break-inside: avoid; margin-bottom: .75rem; }
+  .photos img { width: 100%; min-height: 120px; border-radius: 24px; background: var(--ocean); }
+  dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 1rem; background: rgb(7 38 42 / .96); color: var(--white); }
+  dialog[open] { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 1rem; }
+  dialog img { grid-column: 1 / -1; width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+  dialog button { height: 48px; font-size: 1.4rem; }
+  .close { position: absolute; top: .5rem; right: 1rem; width: 48px; background: var(--ink-deep); }
+</style>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-photo]')];
+  const dialog = document.querySelector('dialog')!;
+  const image = dialog.querySelector('img')!;
+  let index = 0;
+  const show = (i: number) => {
+    index = (i + links.length) % links.length;
+    image.src = links[index].href;
+    image.alt = links[index].querySelector('img')!.alt;
+  };
+  links.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); show(i); dialog.showModal(); }));
+  dialog.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => show(index + Number(b.dataset.step))));
+  dialog.querySelector('.close')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
+  });
+</script>

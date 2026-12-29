@@ -1,0 +1,59 @@
+---
+import { footer, site } from '../data/site';
+const groups = [
+  { title: '協辦單位', items: footer.coOrganizers },
+  { title: '合作夥伴', items: footer.partners },
+];
+---
+<footer class="footer">
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C260 90 520 0 820 24s420 50 620 6v40H0z" /></svg>
+  <div class="grid">
+    <div>
+      <img class="brand" src={footer.logo} alt={footer.foundation} loading="lazy" />
+      <address>
+        <p>{footer.address}</p>
+        <p>{footer.phones.map((p, i) => <>{i > 0 && '、'}<a href={`tel:${p.replace(/-/g, '')}`}>{p}</a></>)}</p>
+        <p><a href={`mailto:${footer.email}`}>{footer.email}</a></p>
+        <p><a href={footer.privacy}>隱私權政策</a></p>
+      </address>
+    </div>
+
+    <nav aria-label="頁尾選單">
+      <ul>{footer.nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </nav>
+
+    <div class="partners">
+      {groups.map((g) => (
+        <div>
+          <p>{g.title}</p>
+          {g.items.map((x) => <img src={x.logo} alt={x.name} loading="lazy" />)}
+        </div>
+      ))}
+      <a class="donate" href={site.donate} target="_blank" rel="noopener">捐款支持</a>
+    </div>
+  </div>
+  <p class="copy">©{footer.foundation} All Rights Reserved.</p>
+</footer>
+
+<a class="top" href="#top" aria-label="回到頂端">↑</a>
+
+<style>
+  .wave { display: block; width: 100%; height: 56px; margin-bottom: 2.5rem; fill: #347f7b; background: var(--paper); }
+  .footer { background: #347f7b; color: #fff; font-size: .92rem; }
+  .grid { display: grid; gap: 3rem; padding: 0 var(--pad) 3rem; }
+  .brand { max-width: 230px; height: auto; margin-bottom: 1.5rem; }
+  address { font-style: normal; }
+  a:hover { color: var(--sun); }
+  li + li { margin-top: .5rem; }
+  .partners { display: grid; gap: 1.5rem; justify-items: start; }
+  .partners p { font-size: .75rem; letter-spacing: .2em; margin-bottom: .5rem; }
+  .partners img { max-height: 48px; max-width: 220px; width: auto; }
+  .donate { padding: .6rem 2.2rem; background: var(--coral); color: var(--white); font-weight: 700; }
+  .donate:hover { color: var(--white); filter: brightness(1.1); }
+  .copy { border-top: 1px solid rgb(255 255 255 / .14); padding: 1.25rem var(--pad) 5rem; font-size: .8rem; }
+  .top { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; display: grid; place-items: center; width: 48px; height: 48px; background: var(--sun); color: var(--ink-deep); font-size: 1.2rem; box-shadow: 0 6px 18px rgb(0 0 0 / .25); }
+
+  @media (min-width: 800px) {
+    .grid { grid-template-columns: 2fr 1fr 1.5fr; }
+  }
+</style>

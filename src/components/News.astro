@@ -1,0 +1,90 @@
+---
+import SectionTitle from './SectionTitle.astro';
+import { news, nav } from '../data/site';
+const allNews = nav[1].href;
+const [lead, ...rest] = news;
+const side = rest.slice(0, 2);
+const index = rest.slice(2);
+const num = (i: number) => String(i).padStart(2, '0');
+---
+<section class="news" aria-labelledby="news-title">
+  <div class="head">
+    <SectionTitle title="最新消息" en="The news" id="news-title" />
+    <a class="btn" href={allNews}>查看更多 <i aria-hidden="true">→</i></a>
+  </div>
+
+  <div class="top">
+    <a class="lead reveal" href={lead.href}>
+      <figure><img src={lead.image} alt="" loading="lazy" /></figure>
+      <div>
+        <span class="no" aria-hidden="true">01</span>
+        <h3>{lead.title}</h3>
+      </div>
+    </a>
+    <ul class="side">
+      {side.map((item, i) => (
+        <li class="reveal">
+          <a href={item.href}>
+            <figure><img src={item.image} alt="" loading="lazy" /></figure>
+            <span class="no" aria-hidden="true">{num(i + 2)}</span>
+            <h3>{item.title}</h3>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <ol class="index">
+    {index.map((item, i) => (
+      <li class="reveal">
+        <a href={item.href}>
+          <span class="no" aria-hidden="true">{num(i + 4)}</span>
+          <h3>{item.title}</h3>
+          <img src={item.image} alt="" loading="lazy" />
+          <i aria-hidden="true">↗</i>
+        </a>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+.news { padding: var(--section) var(--pad); color: var(--ink); }
+  .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-bottom: 3rem; }
+  figure { overflow: hidden; background: var(--sky); }
+  figure img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+  a:hover figure img { transform: scale(1.05); }
+  .no { font-family: var(--latin); font-style: italic; font-size: 1.5rem; color: var(--coral); line-height: 1; }
+
+  .top { display: grid; gap: 3rem; margin-bottom: 4rem; }
+  .lead { display: block; }
+  .lead figure { aspect-ratio: 3 / 2; border-radius: 40px 160px 40px 40px; }
+  .lead div { position: relative; margin: -4rem 0 0 auto; width: min(90%, 620px); padding: 1.75rem 2rem; background: #fff; border-radius: 28px; box-shadow: var(--shadow); }
+  .lead h3 { font-size: clamp(1.3rem, 2.2vw, 1.9rem); font-weight: 900; margin-top: .5rem; }
+  .side { display: grid; gap: 2.5rem; align-content: start; }
+  .side figure { aspect-ratio: 16 / 10; margin-bottom: 1rem; border-radius: 24px 72px 24px 24px; }
+  .side h3 { font-size: 1.1rem; margin-top: .4rem; }
+
+  .index { display: grid; gap: 1rem; }
+  .index a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; padding: .75rem 1.25rem; background: #fff; border-radius: 99px; box-shadow: 0 4px 18px rgb(36 88 92 / .07); transition: translate .3s, box-shadow .3s; }
+  .index a:hover { translate: 8px 0; box-shadow: var(--shadow); }
+  .index h3 { font-size: clamp(.95rem, 1.5vw, 1.15rem); }
+  .index .no { width: 2.2rem; text-align: center; }
+  .index img { display: none; width: 64px; height: 64px; object-fit: cover; border-radius: 50%; }
+  .index i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--mint); font-style: normal; }
+  .index a:hover i { background: var(--orange); color: #fff; }
+
+  @media (max-width: 639px) { .index a { border-radius: 24px; } }
+  @media (min-width: 640px) {
+    .side { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .index a { grid-template-columns: auto auto 1fr auto; gap: 1.5rem; padding-block: .6rem; }
+    .index img { display: block; order: -1; }
+    .index .no { order: -2; }
+    .index h3 { order: 0; }
+    .index i { order: 1; }
+  }
+  @media (min-width: 900px) {
+    .top { grid-template-columns: 1.7fr 1fr; gap: clamp(2rem, 4vw, 4.5rem); }
+    .side { grid-template-columns: 1fr; }
+  }
+</style>
