@@ -26,7 +26,7 @@ import data from '../data/content/activity.json';
 
 <style>
   .layout { display: grid; gap: 2.5rem; }
-  .content { max-width: 860px; min-width: 0; }
+  .content { width: 100%; max-width: 860px; min-width: 0; margin-inline: auto; }
   .cover { width: 100%; margin-bottom: 2.5rem; }
   h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); color: var(--ink); margin-bottom: 1.5rem; }
   section { margin-top: 4rem; }
@@ -37,8 +37,13 @@ import data from '../data/content/activity.json';
   .toc a:hover { color: var(--coral); }
   .toc b { font-family: var(--serif); color: var(--coral); }
   @media (min-width: 900px) {
-    .layout { grid-template-columns: 200px minmax(0, 1fr); gap: 4rem; }
+    .layout { grid-template-columns: 200px minmax(0, 860px); justify-content: center; gap: 4rem; }
     .toc { position: sticky; top: 2rem; align-self: start; }
     .toc ul { display: block; border-left: 2px solid var(--ink); padding-left: 1rem; }
+  }
+  /* 寬螢幕：左右欄等寬，內文對齊頁面正中 */
+  @media (min-width: 1360px) {
+    .layout { grid-template-columns: minmax(200px, 1fr) minmax(0, 860px) minmax(200px, 1fr); }
+    .toc { justify-self: end; width: 200px; }
   }
 </style>

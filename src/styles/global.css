@@ -85,8 +85,8 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.35; text-wrap: balance; }
 /* ── Hover 效果（僅滑鼠裝置；系統「減少動態」時由上方規則關閉轉場） ── */
 @media (hover: hover) {
   /* 圖卡：上浮、陰影、圖片微放大（新聞列表、歷屆作品、相簿） */
-  body .list figure, body .works figure, body .grid figure, body .side figure, body .lead figure, body .photos a { transition: translate .35s, box-shadow .35s; }
-  body .list a:hover figure, body .works li:hover figure, body .grid a:hover figure, body .side a:hover figure, body .lead:hover figure, body .photos a:hover { translate: 0 -8px; box-shadow: 0 20px 36px rgb(36 88 92 / .24); }
+  body .works figure, body .grid figure, body .photos a { transition: translate .35s, box-shadow .35s; }
+  body .works li:hover figure, body .grid a:hover figure, body .photos a:hover { translate: 0 -8px; box-shadow: 0 20px 36px rgb(36 88 92 / .24); }
   body .works img, body .block img, body .cover { transition: scale .6s, box-shadow .35s; }
   body .works li:hover img { scale: 1.07; }
   body .block img:hover, body .cover:hover { box-shadow: 0 20px 40px rgb(36 88 92 / .22); }
