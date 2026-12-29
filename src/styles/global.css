@@ -141,3 +141,9 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.35; text-wrap: balance; }
 :where(a, button, summary, select, input, tbody tr, a i) {
   transition: color .3s ease, background-color .3s ease, border-color .3s ease, box-shadow .3s ease, opacity .3s ease, translate .3s ease, scale .3s ease, padding .3s ease;
 }
+
+/* 標題圓圈的漣漪外圈（動畫在 Motion.astro） */
+.hero::after, .pagehead::after { content: ''; position: absolute; z-index: -1; left: 50%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; border: 3px solid #fff; opacity: 0; pointer-events: none; }
+.hero::after { top: -20px; width: min(760px, 96vw); }
+.pagehead::after { top: 24px; width: 420px; }
+@media (max-width: 767px) { .hero::after { top: 0; } }

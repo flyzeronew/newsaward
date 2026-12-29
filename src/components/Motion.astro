@@ -27,4 +27,17 @@
 
     targets.forEach((el) => observer.observe(el));
   }
+
+  // 標題背後的圓圈：展開進場 → 呼吸縮放，外圈擴散漣漪（歷屆資訊頁除外）
+  const rings = location.pathname.startsWith('/history') ? [] : document.querySelectorAll<HTMLElement>('.pagehead, .hero');
+  if ('animate' in Element.prototype) {
+    rings.forEach((el) => {
+      el.animate([{ scale: '.5', opacity: 0 }, { scale: '1', opacity: 1 }],
+        { duration: 1200, easing: 'cubic-bezier(.2,.8,.3,1.15)', fill: 'backwards', pseudoElement: '::before' });
+      el.animate([{ scale: '1' }, { scale: '1.07' }, { scale: '1' }],
+        { duration: 4200, delay: 1200, iterations: Infinity, easing: 'ease-in-out', pseudoElement: '::before' });
+      el.animate([{ scale: '1', opacity: .9 }, { scale: '1.7', opacity: 0 }],
+        { duration: 3200, delay: 900, iterations: Infinity, easing: 'ease-out', pseudoElement: '::after' });
+    });
+  }
 </script>
