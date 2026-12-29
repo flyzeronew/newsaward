@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers 靜態網站設定：上傳 Astro 的輸出資料夾
+  "name": "newsaward",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
