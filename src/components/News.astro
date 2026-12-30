@@ -13,7 +13,7 @@ const num = (i: number) => String(i).padStart(2, '0');
     <a class="btn" href={allNews}>查看更多 <i aria-hidden="true">→</i></a>
   </div>
 
-  <div class="top">
+  <div class="feature">
     <a class="lead reveal" href={lead.href}>
       <figure><img src={lead.image} alt="" loading="lazy" /></figure>
       <div>
@@ -56,7 +56,7 @@ const num = (i: number) => String(i).padStart(2, '0');
   a:hover img { scale: 1.1; }
   .no { font-family: var(--latin); font-style: italic; font-size: 1.5rem; color: var(--coral); line-height: 1; }
 
-  .top { display: grid; gap: 3rem; margin-bottom: 4rem; }
+  .feature { display: grid; gap: 3rem; margin-bottom: 4rem; }
   .lead { display: block; }
   .lead figure { aspect-ratio: 3 / 2; border-radius: 40px 160px 40px 40px; }
   .lead div { position: relative; margin: -4rem 0 0 auto; width: min(90%, 620px); padding: 1.75rem 2rem; background: #fff; border-radius: 28px; box-shadow: var(--shadow); }
@@ -84,7 +84,7 @@ const num = (i: number) => String(i).padStart(2, '0');
     .index i { order: 1; }
   }
   @media (min-width: 900px) {
-    .top { grid-template-columns: 1.7fr 1fr; gap: clamp(2rem, 4vw, 4.5rem); }
+    .feature { grid-template-columns: 1.7fr 1fr; gap: clamp(2rem, 4vw, 4.5rem); }
     .side { grid-template-columns: 1fr; }
   }
 </style>
