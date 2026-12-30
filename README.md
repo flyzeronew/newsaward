@@ -20,3 +20,6 @@ npm run build    # 輸出靜態檔到 dist/
 ## 上線前注意
 - 圖片直接引用原站網址；相簿為原始大圖，建議另製縮圖。
 - 登入、註冊連到原站（新後台尚未製作）。
+
+## 開發文件
+詳見 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)。
